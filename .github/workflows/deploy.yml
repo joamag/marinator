@@ -11,17 +11,31 @@ jobs:
         python-version: [2.7]
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
+
     steps:
-      - uses: actions/checkout@v1
-      - run: python --version
-      - run: pip install -r requirements.txt
-      - run: |
+      - name: Checkout code from repository
+        uses: actions/checkout@v1
+
+      - name: Print Python information
+        run: python --version
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify code format with black
+        if: matrix.python-version != '2.7' && matrix.python-version != '3.5'
+        run: |
           pip install black
           black . --check
-        if: matrix.python-version != '2.7' && matrix.python-version != '3.5'
-      - run: pip install twine wheel
-      - run: python setup.py sdist bdist_wheel
-      - run: python -m twine upload -u ${PYPI_USERNAME} -p ${PYPI_PASSWORD} dist/*
+
+      - name: Install build tools
+        run: pip install twine wheel
+
+      - name: Build package
+        run: python setup.py sdist bdist_wheel
+
+      - name: Publish to PyPI
+        run: python -m twine upload -u ${PYPI_USERNAME} -p ${PYPI_PASSWORD} dist/*
         env:
           PYPI_USERNAME: ${{ secrets.PYPI_USERNAME }}
           PYPI_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
