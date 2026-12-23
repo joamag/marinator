@@ -16,7 +16,7 @@ setuptools.setup(
     zip_safe=False,
     packages=["marinator"],
     package_dir={"": os.path.normpath("src")},
-    install_requires=["appier", "appier-console", "ripe_api", "PyPDF2"],
+    install_requires=["appier", "appier-console", "ripe_api", "PyPDF2<3"],
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Topic :: Utilities",

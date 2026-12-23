@@ -9,15 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Unit tests for the tool
 
 ### Changed
 
 * Titles in the steps of the CI workflows
+* Python 3.12, 3.13, 3.14 and 3.15 in the continuous integration pipeline
 
 ### Fixed
 
-*
+* Join of the PDF reports with recent versions of PyPDF2
 
 ## [0.2.6] - 2020-12-05
 
