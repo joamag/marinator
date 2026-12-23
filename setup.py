@@ -15,6 +15,7 @@ setuptools.setup(
     url="https://github.com/joamag/marinator",
     zip_safe=False,
     packages=["marinator"],
+    test_suite="marinator.test",
     package_dir={"": os.path.normpath("src")},
     install_requires=["appier", "appier-console", "ripe_api", "PyPDF2<3"],
     classifiers=[
@@ -33,6 +34,14 @@ setuptools.setup(
         "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
         "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
     ],
     long_description=open(os.path.join(os.path.dirname(__file__), "README.md"), "rb")
     .read()
